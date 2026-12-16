@@ -1,0 +1,79 @@
+name: refresh-jp-pool
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-jp-pool
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream builder (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: erick-hj010/vpngate-auto-sub
+          ref: 22afd23295d6735fd9be7f64cd8d55418b427feb
+          path: upstream
+
+      - name: Build JP pool
+        run: |
+          python3 upstream/scripts/build_clash.py \
+            --country JP --tcp-only --top-n 16 --min-main 3 --no-ur \
+            --out /tmp/raw-jp.yaml
+
+      - name: Filter to clean residential TCP nodes
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          text = open('/tmp/raw-jp.yaml', encoding='utf-8').read()
+          m = re.search(r'^proxies:\n(.*?)^proxy-groups:', text, re.S | re.M)
+          if not m:
+              sys.exit('ERROR: no proxies section in raw output')
+          kept, dropped = [], []
+          for block in re.split(r'(?m)(?=^  - name:)', m.group(1)):
+              if not block.strip():
+                  continue
+              nm = re.search(r'- name:\s*"([^"]+)"', block)
+              name = nm.group(1) if nm else '?'
+              if ('pubvpn' in name or '备胎' in name
+                      or not re.search(r'(?m)^    proto:\s*tcp\s*$', block)
+                      or 'type: openvpn' not in block):
+                  dropped.append(name)
+                  continue
+              kept.append(block.rstrip() + '\n')
+          print(f'kept {len(kept)}, dropped {len(dropped)}: {dropped}')
+          if len(kept) < 3:
+              sys.exit(f'ERROR: only {len(kept)} clean JP nodes; keeping previous pool')
+          header = ('# Japan residential pool from VPN Gate public volunteers.\n'
+                    '# Auto-refreshed every 3 hours by GitHub Actions; do not edit by hand.\n'
+                    '# Built with erick-hj010/vpngate-auto-sub (pinned commit, MIT): JP only, TCP only,\n'
+                    '# public-vpn relays and hosting-flagged spares removed.\n'
+                    '# Use behind a front proxy (dialer-proxy); direct OpenVPN from mainland China is interfered with.\n'
+                    'proxies:\n')
+          open('jp.yaml', 'w', encoding='utf-8').write(header + ''.join(kept))
+          print(f'wrote {len(kept)} nodes -> jp.yaml')
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jp.yaml
+          if git diff --cached --quiet; then
+            echo "pool unchanged"
+          else
+            git commit -m "refresh JP pool $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
