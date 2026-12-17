@@ -1,100 +1,11 @@
-# Japan residential pool (VPN Gate), Concord-compatible: client cert re-issued as X.509 v3
+# Japan residential pool from VPN Gate public volunteers.
+# Auto-refreshed every 3 hours by GitHub Actions; do not edit by hand.
+# Concord variant: client cert re-signed X.509 v3/SHA256 (same key/subject) for FlClash 0.9.6.
+# Built with erick-hj010/vpngate-auto-sub (pinned commit, MIT): JP only, TCP only,
+# public-vpn relays removed; nodes ip-api flags as hosting/proxy dropped (purity filter).
+# Use behind a front proxy (dialer-proxy); direct OpenVPN from mainland China is interfered with.
 proxies:
-  - name: "JP-01-vpn705026594-9fa0"
-    type: openvpn
-    server: 124.44.223.192
-    port: 1774
-    proto: tcp
-    udp: false
-    username: "vpn"
-    password: "vpn"
-    cipher: AES-128-CBC
-    data-ciphers: [AES-128-CBC]
-    data-ciphers-fallback: AES-128-CBC
-    auth: SHA1
-    comp-lzo: "no"
-    ca: |
-      -----BEGIN CERTIFICATE-----
-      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
-      -----END CERTIFICATE-----
-    cert: |
-      -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
-      BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
-      ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
-      MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
-      Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
-      CH1PZRZWKqDtjlNca9AF8a65jTmlDxCQCjntLIWk5OLLVkFt9/tScc1GDtci55of
-      haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
-      kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
-      YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
-      k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
-      -----END CERTIFICATE-----
-    key: |
-      -----BEGIN RSA PRIVATE KEY-----
-      MIIEpAIBAAKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9R
-      wReNVa9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnc
-      zW4OCH1PZRZWKqDtjlNca9AF8a65jTmlDxCQCjntLIWk5OLLVkFt9/tScc1GDtci
-      55ofhaNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN
-      /2tHkcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbA
-      mrsbYnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABAoIBAERV7X5AvxA8uRiK
-      k8SIpsD0dX1pJOMIwakUVyvc4EfN0DhKRNb4rYoSiEGTLyzLpyBc/A28Dlkm5eOY
-      fjzXfYkGtYi/Ftxkg3O9vcrMQ4+6i+uGHaIL2rL+s4MrfO8v1xv6+Wky33EEGCou
-      QiwVGRFQXnRoQ62NBCFbUNLhmXwdj1akZzLU4p5R4zA3QhdxwEIatVLt0+7owLQ3
-      lP8sfXhppPOXjTqMD4QkYwzPAa8/zF7acn4kryrUP7Q6PAfd0zEVqNy9ZCZ9ffho
-      zXedFj486IFoc5gnTp2N6jsnVj4LCGIhlVHlYGozKKFqJcQVGsHCqq1oz2zjW6LS
-      oRYIHgECgYEA8zZrkCwNYSXJuODJ3m/hOLVxcxgJuwXoiErWd0E42vPanjjVMhnt
-      KY5l8qGMJ6FhK9LYx2qCrf/E0XtUAZ2wVq3ORTyGnsMWre9tLYs55X+ZN10Tc75z
-      4hacbU0hqKN1HiDmsMRY3/2NaZHoy7MKnwJJBaG48l9CCTlVwMHocIECgYEA8jby
-      dGjxTH+6XHWNizb5SRbZxAnyEeJeRwTMh0gGzwGPpH/sZYGzyu0SySXWCnZh3Rgq
-      5uLlNxtrXrljZlyi2nQdQgsq2YrWUs0+zgU+22uQsZpSAftmhVrtvet6MjVjbByY
-      DADciEVUdJYIXk+qnFUJyeroLIkTj7WYKZ6RjksCgYBoCFIwRDeg42oK89RFmnOr
-      LymNAq4+2oMhsWlVb4ejWIWeAk9nc+GXUfrXszRhS01mUnU5r5ygUvRcarV/T3U7
-      TnMZ+I7Y4DgWRIDd51znhxIBtYV5j/C/t85HjqOkH+8b6RTkbchaX3mau7fpUfds
-      Fq0nhIq42fhEO8srfYYwgQKBgQCyhi1N/8taRwpk+3/IDEzQwjbfdzUkWWSDk9Xs
-      H/pkuRHWfTMP3flWqEYgW/LW40peW2HDq5imdV8+AgZxe/XMbaji9Lgwf1RY005n
-      KxaZQz7yqHupWlLGF68DPHxkZVVSagDnV/sztWX6SFsCqFVnxIXifXGC4cW5Nm9g
-      va8q4QKBgQCEhLVeUfdwKvkZ94g/GFz731Z2hrdVhgMZaU/u6t0V95+YezPNCQZB
-      wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
-      M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
-      -----END RSA PRIVATE KEY-----
-  - name: "JP-02-laud-6f4d"
+  - name: "JP-01-laud-6f4d"
     type: openvpn
     server: 115.179.206.241
     port: 443
@@ -141,9 +52,9 @@ proxies:
       -----END CERTIFICATE-----
     cert: |
       -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
+      MIIDVTCCAj2gAwIBAgIUYVhvuCk7UqBuDfL5Zh8dL4n1mUUwDQYJKoZIhvcNAQEL
       BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
+      DTI2MTIxNzA5NDEzM1oXDTM2MTIxNDA5NDEzM1owKTEaMBgGA1UEAwwRVlBOR2F0
       ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
       MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
       Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
@@ -151,14 +62,14 @@ proxies:
       haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
       kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
       YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
+      MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
       k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
+      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAOAgDrL8LMqXxuqpwUHz5nVUG1oS51dl
+      bNaiPv4Cgtr40IXgEXLgDfvren9+cOGMBmgHXDgCJcCafyO20wCxN9wYzAIgYWA0
+      aD/3q3j6mv6dKtXv2qFGfU8Dn6ndZf/71vq0FyuzJKNBUvQxUsUpwtqzbvQBUkjD
+      W5Dpm4fdDQlDakmfC+cVgIsbMqFMpIng+tLuSYQHrr0R+v15ReCAlJBzdnAh0GPC
+      JPb11DQM1Wyl31YuirhsjHIKMTGPiRb5Q7DFO26scLRov3qvVvXCR0PivPgGA+iL
+      owNElIp/nJuJTLb7rvEyrh4COgaxkT1RcrYv9j15CGJg1DrXQ1xC8qM=
       -----END CERTIFICATE-----
     key: |
       -----BEGIN RSA PRIVATE KEY-----
@@ -188,10 +99,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-03-vpn475858293-640f"
+  - name: "JP-02-vpn555001308-caea"
     type: openvpn
-    server: 153.129.204.188
-    port: 1512
+    server: 119.83.31.89
+    port: 1459
     proto: tcp
     udp: false
     username: "vpn"
@@ -235,9 +146,9 @@ proxies:
       -----END CERTIFICATE-----
     cert: |
       -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
+      MIIDVTCCAj2gAwIBAgIUYVhvuCk7UqBuDfL5Zh8dL4n1mUUwDQYJKoZIhvcNAQEL
       BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
+      DTI2MTIxNzA5NDEzM1oXDTM2MTIxNDA5NDEzM1owKTEaMBgGA1UEAwwRVlBOR2F0
       ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
       MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
       Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
@@ -245,14 +156,14 @@ proxies:
       haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
       kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
       YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
+      MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
       k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
+      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAOAgDrL8LMqXxuqpwUHz5nVUG1oS51dl
+      bNaiPv4Cgtr40IXgEXLgDfvren9+cOGMBmgHXDgCJcCafyO20wCxN9wYzAIgYWA0
+      aD/3q3j6mv6dKtXv2qFGfU8Dn6ndZf/71vq0FyuzJKNBUvQxUsUpwtqzbvQBUkjD
+      W5Dpm4fdDQlDakmfC+cVgIsbMqFMpIng+tLuSYQHrr0R+v15ReCAlJBzdnAh0GPC
+      JPb11DQM1Wyl31YuirhsjHIKMTGPiRb5Q7DFO26scLRov3qvVvXCR0PivPgGA+iL
+      owNElIp/nJuJTLb7rvEyrh4COgaxkT1RcrYv9j15CGJg1DrXQ1xC8qM=
       -----END CERTIFICATE-----
     key: |
       -----BEGIN RSA PRIVATE KEY-----
@@ -282,10 +193,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-04-vpn324264097-048c"
+  - name: "JP-03-vpn283986339-45c6"
     type: openvpn
-    server: 210.235.183.18
-    port: 1937
+    server: 119.169.136.22
+    port: 1569
     proto: tcp
     udp: false
     username: "vpn"
@@ -329,9 +240,9 @@ proxies:
       -----END CERTIFICATE-----
     cert: |
       -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
+      MIIDVTCCAj2gAwIBAgIUYVhvuCk7UqBuDfL5Zh8dL4n1mUUwDQYJKoZIhvcNAQEL
       BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
+      DTI2MTIxNzA5NDEzM1oXDTM2MTIxNDA5NDEzM1owKTEaMBgGA1UEAwwRVlBOR2F0
       ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
       MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
       Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
@@ -339,14 +250,14 @@ proxies:
       haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
       kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
       YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
+      MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
       k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
+      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAOAgDrL8LMqXxuqpwUHz5nVUG1oS51dl
+      bNaiPv4Cgtr40IXgEXLgDfvren9+cOGMBmgHXDgCJcCafyO20wCxN9wYzAIgYWA0
+      aD/3q3j6mv6dKtXv2qFGfU8Dn6ndZf/71vq0FyuzJKNBUvQxUsUpwtqzbvQBUkjD
+      W5Dpm4fdDQlDakmfC+cVgIsbMqFMpIng+tLuSYQHrr0R+v15ReCAlJBzdnAh0GPC
+      JPb11DQM1Wyl31YuirhsjHIKMTGPiRb5Q7DFO26scLRov3qvVvXCR0PivPgGA+iL
+      owNElIp/nJuJTLb7rvEyrh4COgaxkT1RcrYv9j15CGJg1DrXQ1xC8qM=
       -----END CERTIFICATE-----
     key: |
       -----BEGIN RSA PRIVATE KEY-----
@@ -376,10 +287,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-05-vpn291090802-6bea"
+  - name: "JP-04-vpn744556868-b730"
     type: openvpn
-    server: 118.106.125.161
-    port: 1878
+    server: 218.129.162.37
+    port: 1494
     proto: tcp
     udp: false
     username: "vpn"
@@ -423,9 +334,9 @@ proxies:
       -----END CERTIFICATE-----
     cert: |
       -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
+      MIIDVTCCAj2gAwIBAgIUYVhvuCk7UqBuDfL5Zh8dL4n1mUUwDQYJKoZIhvcNAQEL
       BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
+      DTI2MTIxNzA5NDEzM1oXDTM2MTIxNDA5NDEzM1owKTEaMBgGA1UEAwwRVlBOR2F0
       ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
       MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
       Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
@@ -433,14 +344,14 @@ proxies:
       haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
       kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
       YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
+      MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
       k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
+      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAOAgDrL8LMqXxuqpwUHz5nVUG1oS51dl
+      bNaiPv4Cgtr40IXgEXLgDfvren9+cOGMBmgHXDgCJcCafyO20wCxN9wYzAIgYWA0
+      aD/3q3j6mv6dKtXv2qFGfU8Dn6ndZf/71vq0FyuzJKNBUvQxUsUpwtqzbvQBUkjD
+      W5Dpm4fdDQlDakmfC+cVgIsbMqFMpIng+tLuSYQHrr0R+v15ReCAlJBzdnAh0GPC
+      JPb11DQM1Wyl31YuirhsjHIKMTGPiRb5Q7DFO26scLRov3qvVvXCR0PivPgGA+iL
+      owNElIp/nJuJTLb7rvEyrh4COgaxkT1RcrYv9j15CGJg1DrXQ1xC8qM=
       -----END CERTIFICATE-----
     key: |
       -----BEGIN RSA PRIVATE KEY-----
@@ -470,10 +381,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-06-vpn536671046-edc8"
+  - name: "JP-05-vpn433964826-f862"
     type: openvpn
-    server: 126.80.182.134
-    port: 1301
+    server: 126.57.221.221
+    port: 1316
     proto: tcp
     udp: false
     username: "vpn"
@@ -517,9 +428,9 @@ proxies:
       -----END CERTIFICATE-----
     cert: |
       -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
+      MIIDVTCCAj2gAwIBAgIUYVhvuCk7UqBuDfL5Zh8dL4n1mUUwDQYJKoZIhvcNAQEL
       BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
+      DTI2MTIxNzA5NDEzM1oXDTM2MTIxNDA5NDEzM1owKTEaMBgGA1UEAwwRVlBOR2F0
       ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
       MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
       Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
@@ -527,14 +438,14 @@ proxies:
       haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
       kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
       YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
+      MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
       k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
+      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAOAgDrL8LMqXxuqpwUHz5nVUG1oS51dl
+      bNaiPv4Cgtr40IXgEXLgDfvren9+cOGMBmgHXDgCJcCafyO20wCxN9wYzAIgYWA0
+      aD/3q3j6mv6dKtXv2qFGfU8Dn6ndZf/71vq0FyuzJKNBUvQxUsUpwtqzbvQBUkjD
+      W5Dpm4fdDQlDakmfC+cVgIsbMqFMpIng+tLuSYQHrr0R+v15ReCAlJBzdnAh0GPC
+      JPb11DQM1Wyl31YuirhsjHIKMTGPiRb5Q7DFO26scLRov3qvVvXCR0PivPgGA+iL
+      owNElIp/nJuJTLb7rvEyrh4COgaxkT1RcrYv9j15CGJg1DrXQ1xC8qM=
       -----END CERTIFICATE-----
     key: |
       -----BEGIN RSA PRIVATE KEY-----
@@ -564,10 +475,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-13-vpn329987705-5680"
+  - name: "JP-06-vpn774927062-ed61"
     type: openvpn
-    server: 120.74.54.109
-    port: 1483
+    server: 115.37.255.218
+    port: 1776
     proto: tcp
     udp: false
     username: "vpn"
@@ -611,9 +522,9 @@ proxies:
       -----END CERTIFICATE-----
     cert: |
       -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
+      MIIDVTCCAj2gAwIBAgIUYVhvuCk7UqBuDfL5Zh8dL4n1mUUwDQYJKoZIhvcNAQEL
       BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
+      DTI2MTIxNzA5NDEzM1oXDTM2MTIxNDA5NDEzM1owKTEaMBgGA1UEAwwRVlBOR2F0
       ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
       MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
       Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
@@ -621,14 +532,14 @@ proxies:
       haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
       kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
       YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
+      MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
       k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
+      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAOAgDrL8LMqXxuqpwUHz5nVUG1oS51dl
+      bNaiPv4Cgtr40IXgEXLgDfvren9+cOGMBmgHXDgCJcCafyO20wCxN9wYzAIgYWA0
+      aD/3q3j6mv6dKtXv2qFGfU8Dn6ndZf/71vq0FyuzJKNBUvQxUsUpwtqzbvQBUkjD
+      W5Dpm4fdDQlDakmfC+cVgIsbMqFMpIng+tLuSYQHrr0R+v15ReCAlJBzdnAh0GPC
+      JPb11DQM1Wyl31YuirhsjHIKMTGPiRb5Q7DFO26scLRov3qvVvXCR0PivPgGA+iL
+      owNElIp/nJuJTLb7rvEyrh4COgaxkT1RcrYv9j15CGJg1DrXQ1xC8qM=
       -----END CERTIFICATE-----
     key: |
       -----BEGIN RSA PRIVATE KEY-----
@@ -658,10 +569,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-14-vpn220480694-39ee"
+  - name: "JP-07-vpn934318830-6ffa"
     type: openvpn
-    server: 60.119.0.51
-    port: 1900
+    server: 153.129.194.165
+    port: 1443
     proto: tcp
     udp: false
     username: "vpn"
@@ -705,9 +616,9 @@ proxies:
       -----END CERTIFICATE-----
     cert: |
       -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
+      MIIDVTCCAj2gAwIBAgIUYVhvuCk7UqBuDfL5Zh8dL4n1mUUwDQYJKoZIhvcNAQEL
       BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
+      DTI2MTIxNzA5NDEzM1oXDTM2MTIxNDA5NDEzM1owKTEaMBgGA1UEAwwRVlBOR2F0
       ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
       MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
       Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
@@ -715,14 +626,14 @@ proxies:
       haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
       kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
       YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
+      MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
       k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
+      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAOAgDrL8LMqXxuqpwUHz5nVUG1oS51dl
+      bNaiPv4Cgtr40IXgEXLgDfvren9+cOGMBmgHXDgCJcCafyO20wCxN9wYzAIgYWA0
+      aD/3q3j6mv6dKtXv2qFGfU8Dn6ndZf/71vq0FyuzJKNBUvQxUsUpwtqzbvQBUkjD
+      W5Dpm4fdDQlDakmfC+cVgIsbMqFMpIng+tLuSYQHrr0R+v15ReCAlJBzdnAh0GPC
+      JPb11DQM1Wyl31YuirhsjHIKMTGPiRb5Q7DFO26scLRov3qvVvXCR0PivPgGA+iL
+      owNElIp/nJuJTLb7rvEyrh4COgaxkT1RcrYv9j15CGJg1DrXQ1xC8qM=
       -----END CERTIFICATE-----
     key: |
       -----BEGIN RSA PRIVATE KEY-----
@@ -752,10 +663,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-15-vpn123200954-5c95"
+  - name: "JP-08-vpn264035679-642b"
     type: openvpn
-    server: 60.121.52.130
-    port: 1945
+    server: 152.165.202.17
+    port: 1314
     proto: tcp
     udp: false
     username: "vpn"
@@ -799,9 +710,9 @@ proxies:
       -----END CERTIFICATE-----
     cert: |
       -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
+      MIIDVTCCAj2gAwIBAgIUYVhvuCk7UqBuDfL5Zh8dL4n1mUUwDQYJKoZIhvcNAQEL
       BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
+      DTI2MTIxNzA5NDEzM1oXDTM2MTIxNDA5NDEzM1owKTEaMBgGA1UEAwwRVlBOR2F0
       ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
       MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
       Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
@@ -809,108 +720,14 @@ proxies:
       haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
       kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
       YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
+      MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
       k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
-      -----END CERTIFICATE-----
-    key: |
-      -----BEGIN RSA PRIVATE KEY-----
-      MIIEpAIBAAKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9R
-      wReNVa9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnc
-      zW4OCH1PZRZWKqDtjlNca9AF8a65jTmlDxCQCjntLIWk5OLLVkFt9/tScc1GDtci
-      55ofhaNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN
-      /2tHkcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbA
-      mrsbYnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABAoIBAERV7X5AvxA8uRiK
-      k8SIpsD0dX1pJOMIwakUVyvc4EfN0DhKRNb4rYoSiEGTLyzLpyBc/A28Dlkm5eOY
-      fjzXfYkGtYi/Ftxkg3O9vcrMQ4+6i+uGHaIL2rL+s4MrfO8v1xv6+Wky33EEGCou
-      QiwVGRFQXnRoQ62NBCFbUNLhmXwdj1akZzLU4p5R4zA3QhdxwEIatVLt0+7owLQ3
-      lP8sfXhppPOXjTqMD4QkYwzPAa8/zF7acn4kryrUP7Q6PAfd0zEVqNy9ZCZ9ffho
-      zXedFj486IFoc5gnTp2N6jsnVj4LCGIhlVHlYGozKKFqJcQVGsHCqq1oz2zjW6LS
-      oRYIHgECgYEA8zZrkCwNYSXJuODJ3m/hOLVxcxgJuwXoiErWd0E42vPanjjVMhnt
-      KY5l8qGMJ6FhK9LYx2qCrf/E0XtUAZ2wVq3ORTyGnsMWre9tLYs55X+ZN10Tc75z
-      4hacbU0hqKN1HiDmsMRY3/2NaZHoy7MKnwJJBaG48l9CCTlVwMHocIECgYEA8jby
-      dGjxTH+6XHWNizb5SRbZxAnyEeJeRwTMh0gGzwGPpH/sZYGzyu0SySXWCnZh3Rgq
-      5uLlNxtrXrljZlyi2nQdQgsq2YrWUs0+zgU+22uQsZpSAftmhVrtvet6MjVjbByY
-      DADciEVUdJYIXk+qnFUJyeroLIkTj7WYKZ6RjksCgYBoCFIwRDeg42oK89RFmnOr
-      LymNAq4+2oMhsWlVb4ejWIWeAk9nc+GXUfrXszRhS01mUnU5r5ygUvRcarV/T3U7
-      TnMZ+I7Y4DgWRIDd51znhxIBtYV5j/C/t85HjqOkH+8b6RTkbchaX3mau7fpUfds
-      Fq0nhIq42fhEO8srfYYwgQKBgQCyhi1N/8taRwpk+3/IDEzQwjbfdzUkWWSDk9Xs
-      H/pkuRHWfTMP3flWqEYgW/LW40peW2HDq5imdV8+AgZxe/XMbaji9Lgwf1RY005n
-      KxaZQz7yqHupWlLGF68DPHxkZVVSagDnV/sztWX6SFsCqFVnxIXifXGC4cW5Nm9g
-      va8q4QKBgQCEhLVeUfdwKvkZ94g/GFz731Z2hrdVhgMZaU/u6t0V95+YezPNCQZB
-      wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
-      M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
-      -----END RSA PRIVATE KEY-----
-  - name: "JP-16-vpn156555613-298d"
-    type: openvpn
-    server: 106.156.229.156
-    port: 1386
-    proto: tcp
-    udp: false
-    username: "vpn"
-    password: "vpn"
-    cipher: AES-128-CBC
-    data-ciphers: [AES-128-CBC]
-    data-ciphers-fallback: AES-128-CBC
-    auth: SHA1
-    comp-lzo: "no"
-    ca: |
-      -----BEGIN CERTIFICATE-----
-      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
-      -----END CERTIFICATE-----
-    cert: |
-      -----BEGIN CERTIFICATE-----
-      MIIDVTCCAj2gAwIBAgIUanORmeZYfUgDIJnfQ9Sk3paCjXswDQYJKoZIhvcNAQEL
-      BQAwKTEaMBgGA1UEAwwRVlBOR2F0ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMB4X
-      DTI2MTIxNjE1MTc1OVoXDTM2MTIxMzE1MTc1OVowKTEaMBgGA1UEAwwRVlBOR2F0
-      ZUNsaWVudENlcnQxCzAJBgNVBAYTAkpQMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
-      MIIBCgKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9RwReN
-      Va9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnczW4O
-      CH1PZRZWKqDtjlNca9AF8a65jTmlDxCQCjntLIWk5OLLVkFt9/tScc1GDtci55of
-      haNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN/2tH
-      kcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbAmrsb
-      YnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABo3UwczAMBgNVHRMBAf8EAjAA
-      MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDAjAdBgNVHQ4EFgQU
-      k1uV8uNTBBrVg+BfUqaxC7WhPKQwHwYDVR0jBBgwFoAUk1uV8uNTBBrVg+BfUqax
-      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAH1yob/Gzzug3L2PPp4o8vZ0KUtuJwsr
-      NjYR9GtKvd5QJ6WwHH+wzxqMu29cZGNzJ2uBYWUXBmqtr2bqH9DmNNKYc93rI/pL
-      vzScj3clJV68uB4edKxuF+7aNAhZdu2jeH7T1MYo19roUQe0EhQF2q2N6hvi7TZ/
-      tjR38fkItaYrs9KP3+dtu2JJDNyxf8skr5SxlpwqYUK1OhuIplYj1uVVGcGuVVcn
-      WCBwhgbZDw4nW6auPJfJ5DRFkn3DjGm2pL5lQj/ZGRRaernKeiCd009yUwHL7Oeo
-      GNi5iI9GFUXVHzhy8FxaxAib6SnUguHqKSFlrpqVafdnJGgqzpK1ZNY=
+      C7WhPKQwDQYJKoZIhvcNAQELBQADggEBAOAgDrL8LMqXxuqpwUHz5nVUG1oS51dl
+      bNaiPv4Cgtr40IXgEXLgDfvren9+cOGMBmgHXDgCJcCafyO20wCxN9wYzAIgYWA0
+      aD/3q3j6mv6dKtXv2qFGfU8Dn6ndZf/71vq0FyuzJKNBUvQxUsUpwtqzbvQBUkjD
+      W5Dpm4fdDQlDakmfC+cVgIsbMqFMpIng+tLuSYQHrr0R+v15ReCAlJBzdnAh0GPC
+      JPb11DQM1Wyl31YuirhsjHIKMTGPiRb5Q7DFO26scLRov3qvVvXCR0PivPgGA+iL
+      owNElIp/nJuJTLb7rvEyrh4COgaxkT1RcrYv9j15CGJg1DrXQ1xC8qM=
       -----END CERTIFICATE-----
     key: |
       -----BEGIN RSA PRIVATE KEY-----
