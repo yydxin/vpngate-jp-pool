@@ -30,13 +30,13 @@ jobs:
       - name: Build JP pool
         run: |
           python3 upstream/scripts/build_clash.py \
-            --country JP --tcp-only --top-n 16 --min-main 3 --no-ur \
+            --country JP --tcp-only --top-n 24 --min-main 3 --no-ur \
             --out /tmp/raw-jp.yaml
 
       - name: Filter to clean residential TCP nodes
         run: |
           python3 - <<'PY'
-          import re, sys
+          import re, sys, json, urllib.request
           text = open('/tmp/raw-jp.yaml', encoding='utf-8').read()
           m = re.search(r'^proxies:\n(.*?)^proxy-groups:', text, re.S | re.M)
           if not m:
@@ -54,23 +54,45 @@ jobs:
                   continue
               kept.append(block.rstrip() + '\n')
           print(f'kept {len(kept)}, dropped {len(dropped)}: {dropped}')
+          # Purity filter: drop nodes ip-api flags as hosting or proxy.
+          try:
+              ips = []
+              for block in kept:
+                  m2 = re.search(r'(?m)^    server:\s*(\S+)\s*$', block)
+                  ips.append(m2.group(1) if m2 else '')
+              payload = json.dumps([{'query': ip, 'fields': 'query,hosting,proxy'} for ip in ips]).encode()
+              req = urllib.request.Request('http://ip-api.com/batch', data=payload,
+                                           headers={'Content-Type': 'application/json'})
+              res = json.load(urllib.request.urlopen(req, timeout=30))
+              clean = [b for b, r in zip(kept, res) if not r.get('hosting') and not r.get('proxy')]
+              flagged = [ip for ip, r in zip(ips, res) if r.get('hosting') or r.get('proxy')]
+              print(f'purity: {len(clean)} clean, flagged dropped: {flagged}')
+              if len(clean) >= 3:
+                  kept = clean
+              else:
+                  print('purity: too few clean nodes, keeping unfiltered set')
+          except Exception as e:
+              print(f'purity check failed ({e}); keeping unfiltered set')
           if len(kept) < 3:
               sys.exit(f'ERROR: only {len(kept)} clean JP nodes; keeping previous pool')
           header = ('# Japan residential pool from VPN Gate public volunteers.\n'
                     '# Auto-refreshed every 3 hours by GitHub Actions; do not edit by hand.\n'
                     '# Built with erick-hj010/vpngate-auto-sub (pinned commit, MIT): JP only, TCP only,\n'
-                    '# public-vpn relays and hosting-flagged spares removed.\n'
+                    '# public-vpn relays removed; nodes ip-api flags as hosting/proxy dropped (purity filter).\n'
                     '# Use behind a front proxy (dialer-proxy); direct OpenVPN from mainland China is interfered with.\n'
                     'proxies:\n')
           open('jp.yaml', 'w', encoding='utf-8').write(header + ''.join(kept))
           print(f'wrote {len(kept)} nodes -> jp.yaml')
           PY
 
+      - name: Build Concord variant (v3 client cert)
+        run: python3 scripts/make_concord_pool.py jp.yaml jp-concord.yaml
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jp.yaml
+          git add jp.yaml jp-concord.yaml scripts/make_concord_pool.py
           if git diff --cached --quiet; then
             echo "pool unchanged"
           else
